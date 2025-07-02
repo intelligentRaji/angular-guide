@@ -1,0 +1,35 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  HostBinding,
+  Input,
+  OnInit,
+  Output,
+} from '@angular/core';
+import { Todo } from '../../types/todo';
+
+@Component({
+  selector: 'app-todo-item',
+  imports: [],
+  templateUrl: './todo-item.html',
+  styleUrl: './todo-item.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class TodoItem implements OnInit {
+  @Input({ required: true })
+  todo!: Todo;
+
+  @HostBinding('class.completed')
+  completed = false;
+
+  @Output()
+  readonly edit = new EventEmitter<void>();
+
+  @Output()
+  readonly remove = new EventEmitter<void>();
+
+  ngOnInit() {
+    this.completed = this.todo.completed;
+  }
+}

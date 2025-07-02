@@ -1,0 +1,6 @@
+<div class="list">
+  @for (todo of todos; track todo) {
+    <app-todo-item (remove)="removeTodo(todo)" [todo]="todo" />
+  }
+</div>
+<button (click)="addTodo()">Add todo</button>
