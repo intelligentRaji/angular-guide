@@ -8,10 +8,11 @@ import {
   Output,
 } from '@angular/core';
 import { Todo } from '../../types/todo';
+import { Button } from '../button/button';
 
 @Component({
   selector: 'app-todo-item',
-  imports: [],
+  imports: [Button],
   templateUrl: './todo-item.html',
   styleUrl: './todo-item.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

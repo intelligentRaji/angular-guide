@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TodoItem } from '../todo-item/todo-item';
 import { TODOOOOOOOOS } from '../../constants/todos';
 import { Todo } from '../../types/todo';
+import { Button } from '../button/button';
 
 @Component({
   selector: 'app-todo-list',
-  imports: [TodoItem],
+  imports: [TodoItem, Button],
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
