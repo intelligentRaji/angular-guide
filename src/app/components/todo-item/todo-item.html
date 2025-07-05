@@ -1,4 +1,4 @@
-<p>{{ todo.title }}</p>
+<p>{{ todo().title }}</p>
 <div class="buttons">
   <button appButton (click)="complete.emit()" size="s" appearance="positive">Complete</button>
   <button appButton (click)="remove.emit()" size="s" appearance="negative">Remove</button>

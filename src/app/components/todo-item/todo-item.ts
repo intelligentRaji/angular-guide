@@ -1,12 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  HostBinding,
-  Input,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { Todo } from '../../types/todo';
 import { Button } from '../button/button';
 
@@ -16,25 +8,13 @@ import { Button } from '../button/button';
   templateUrl: './todo-item.html',
   styleUrl: './todo-item.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[class.completed]': 'todo().completed',
+  },
 })
-export class TodoItem implements OnInit {
-  @Input({ required: true })
-  todo!: Todo;
+export class TodoItem {
+  readonly todo = input.required<Todo>();
 
-  @HostBinding('class.completed')
-  completed = false;
-
-  @Output()
-  readonly complete = new EventEmitter<void>();
-
-  @Output()
-  readonly remove = new EventEmitter<void>();
-
-  constructor() {
-    console.log('TodoItem rerendered');
-  }
-
-  ngOnInit() {
-    this.completed = this.todo.completed;
-  }
+  readonly complete = output<void>();
+  readonly remove = output<void>();
 }
