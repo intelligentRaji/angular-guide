@@ -1,5 +1,11 @@
 <p>{{ todo().title }}</p>
 <div class="buttons">
-  <button appButton (click)="complete.emit()" size="s" appearance="positive">Complete</button>
-  <button appButton (click)="remove.emit()" size="s" appearance="negative">Remove</button>
+  <button appButton (click)="complete.emit()" size="s" appearance="positive">
+    Complete
+    <app-icon icon="check"></app-icon>
+  </button>
+  <button appButton (click)="remove.emit()" size="s" appearance="negative">
+    Remove
+    <app-icon icon="trash-2"></app-icon>
+  </button>
 </div>
