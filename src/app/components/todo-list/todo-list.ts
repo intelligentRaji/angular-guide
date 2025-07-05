@@ -31,4 +31,8 @@ export class TodoList {
       item.id === todo.id ? { ...item, completed: true } : { ...item },
     );
   }
+
+  todoTrack(todo: Todo) {
+    return `${todo.id}-${todo.completed}`;
+  }
 }

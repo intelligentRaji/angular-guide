@@ -1,5 +1,5 @@
 <div class="list">
-  @for (todo of todos; track todo) {
+  @for (todo of todos; track todoTrack(todo)) {
     <app-todo-item (remove)="removeTodo(todo)" (complete)="completeTodo(todo)" [todo]="todo" />
   }
 </div>
