@@ -1,17 +1,16 @@
-import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 @Component({
-  selector: 'app-button',
-  imports: [],
-  templateUrl: './button.html',
+  selector: 'button[appButton]',
+  template: `<ng-content />`,
   styleUrl: './button.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '[attr.data-appearance]': 'appearance',
+    '[attr.data-size]': 'size',
+  },
 })
 export class Button {
-  @Input() text = '';
-
   @Input() appearance: 'positive' | 'negative' = 'positive';
   @Input() size: 's' | 'm' | 'l' = 'l';
-
-  @Output() readonly buttonClick = new EventEmitter<void>();
 }

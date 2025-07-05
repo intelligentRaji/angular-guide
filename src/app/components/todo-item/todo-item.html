@@ -1,5 +1,5 @@
 <p>{{ todo.title }}</p>
 <div class="buttons">
-  <app-button (buttonClick)="edit.emit()" text="Edit" size="s" appearance="positive" />
-  <app-button (buttonClick)="remove.emit()" text="Remove" size="s" appearance="negative" />
+  <button appButton (click)="edit.emit()" size="s" appearance="positive">Edit</button>
+  <button appButton (click)="remove.emit()" size="s" appearance="negative">Remove</button>
 </div>

@@ -3,4 +3,4 @@
     <app-todo-item (remove)="removeTodo(todo)" [todo]="todo" />
   }
 </div>
-<app-button (buttonClick)="addTodo()" text="Add todo" size="l" appearance="positive" />
+<button appButton (click)="addTodo()" size="l" appearance="positive">Add todo</button>
