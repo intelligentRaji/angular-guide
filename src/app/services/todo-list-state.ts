@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, resource } from '@angular/core';
 import { TODOOOOOOOOS } from '../constants/todos';
 import { Todo } from '../types/todo';
 
@@ -6,26 +6,15 @@ import { Todo } from '../types/todo';
   providedIn: 'root',
 })
 export class TodoListState {
-  #todoId = 0;
-
-  loading = signal(false);
-  todos = signal<Todo[]>([]);
-
-  async getTodos() {
-    this.loading.set(true);
-
-    await new Promise((resolve) => setTimeout(resolve, 3000));
-    this.todos.set(TODOOOOOOOOS);
-    this.#todoId = TODOOOOOOOOS.length + 1;
-
-    this.loading.set(false);
-  }
+  readonly todos = resource({
+    loader: () => new Promise((resolve) => setTimeout(resolve, 3000)).then(() => TODOOOOOOOOS),
+    defaultValue: [],
+  });
+  #todoId = Math.max(...TODOOOOOOOOS.map((todo) => todo.id)) + 1;
 
   addTodo() {
-    this.todos.update((todos) => [
-      ...todos,
-      { id: this.#todoId++, title: `New todo${this.#todoId}`, completed: false },
-    ]);
+    const id = this.#todoId++;
+    this.todos.update((todos) => [...todos, { id, title: `New todo${id}`, completed: false }]);
   }
 
   removeTodo(todo: Todo) {

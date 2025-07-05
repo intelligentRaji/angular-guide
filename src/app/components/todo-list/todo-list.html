@@ -1,11 +1,11 @@
-@if (loading()) {
+@if (todos.isLoading()) {
   <p>Loading...</p>
 } @else {
   <div class="info">
     <p>Tasks left: {{ unfinishedTasks().length }}</p>
   </div>
   <div class="list">
-    @for (todo of todos(); track todoTrack(todo)) {
+    @for (todo of todos.value(); track todoTrack(todo)) {
       <app-todo-item (remove)="removeTodo(todo)" (complete)="completeTodo(todo)" [todo]="todo" />
     } @empty {
       <p>No todos</p>

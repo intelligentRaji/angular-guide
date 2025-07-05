@@ -12,15 +12,10 @@ import { TodoListState } from '../../services/todo-list-state';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoList {
-  #service = inject(TodoListState);
+  readonly #service = inject(TodoListState);
 
-  todos = this.#service.todos;
-  loading = this.#service.loading;
-  unfinishedTasks = computed(() => this.todos().filter((todo) => !todo.completed));
-
-  constructor() {
-    this.#service.getTodos();
-  }
+  readonly todos = this.#service.todos;
+  readonly unfinishedTasks = computed(() => this.todos.value().filter((todo) => !todo.completed));
 
   addTodo() {
     this.#service.addTodo();
