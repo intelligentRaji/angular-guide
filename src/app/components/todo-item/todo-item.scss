@@ -14,4 +14,10 @@
     display: flex;
     gap: 10px;
   }
+
+  &.completed {
+    pointer-events: none;
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
 }

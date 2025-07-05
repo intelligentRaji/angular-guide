@@ -25,4 +25,10 @@ export class TodoList {
   removeTodo(todo: Todo) {
     this.todos = this.todos.filter((t) => t.id !== todo.id);
   }
+
+  completeTodo(todo: Todo) {
+    this.todos = this.todos.map((item) =>
+      item.id === todo.id ? { ...item, completed: true } : { ...item },
+    );
+  }
 }

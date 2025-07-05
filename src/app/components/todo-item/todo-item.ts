@@ -25,10 +25,14 @@ export class TodoItem implements OnInit {
   completed = false;
 
   @Output()
-  readonly edit = new EventEmitter<void>();
+  readonly complete = new EventEmitter<void>();
 
   @Output()
   readonly remove = new EventEmitter<void>();
+
+  constructor() {
+    console.log('TodoItem rerendered');
+  }
 
   ngOnInit() {
     this.completed = this.todo.completed;
