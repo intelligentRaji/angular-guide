@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TodoItem } from '../todo-item/todo-item';
-import { TODOOOOOOOOS } from '../../constants/todos';
 import { Todo } from '../../types/todo';
 import { Button } from '../button/button';
+import { TodoListState } from '../../services/todo-list-state';
 
 @Component({
   selector: 'app-todo-list',
@@ -12,25 +12,26 @@ import { Button } from '../button/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoList {
-  todos = signal(TODOOOOOOOOS);
+  #service = inject(TodoListState);
+
+  todos = this.#service.todos;
+  loading = this.#service.loading;
   unfinishedTasks = computed(() => this.todos().filter((todo) => !todo.completed));
-  #TodoId = Math.max(...TODOOOOOOOOS.map((todo) => todo.id)) + 1;
+
+  constructor() {
+    this.#service.getTodos();
+  }
 
   addTodo() {
-    this.todos.update((todos) => [
-      ...todos,
-      { id: this.#TodoId++, title: `New todo${this.#TodoId}`, completed: false },
-    ]);
+    this.#service.addTodo();
   }
 
   removeTodo(todo: Todo) {
-    this.todos.update((todos) => todos.filter((t) => t.id !== todo.id));
+    this.#service.removeTodo(todo);
   }
 
   completeTodo(todo: Todo) {
-    this.todos.update((todos) =>
-      todos.map((item) => (item.id === todo.id ? { ...item, completed: true } : { ...item })),
-    );
+    this.#service.completeTodo(todo);
   }
 
   todoTrack(todo: Todo) {
