@@ -1,0 +1,17 @@
+@let data = card();
+
+<header>
+  <h2>{{ data.title }}</h2>
+</header>
+
+<p class="description">{{ data.description ?? noContentMessage }}</p>
+
+@if (data.additionalInfo) {
+  <div class="info">
+    <p>{{ data.additionalInfo.createdAt }}</p>
+    <p>{{ data.additionalInfo.updatedAt }}</p>
+    <p>{{ data.additionalInfo.author }}</p>
+  </div>
+} @else {
+  <span>{{ noContentMessage }}</span>
+}

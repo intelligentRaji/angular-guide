@@ -1,22 +1,23 @@
 import { ChangeDetectionStrategy, Component, contentChild, input } from '@angular/core';
+import { Icon } from '../icon/icon';
 
 export type Appearance = 'positive' | 'negative';
 export type Size = 's' | 'm' | 'l';
 
 @Component({
   selector: 'button[appButton]',
-  template: `<ng-content /> <ng-content select="app-icon" />`,
+  template: `<ng-content />`,
   styleUrl: './button.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[attr.data-appearance]': 'appearance()',
     '[attr.data-size]': 'size()',
-    '[class.icon]': 'icon() !== null',
+    '[class.icon]': 'icon()',
   },
 })
 export class Button {
   readonly appearance = input.required<Appearance>();
   readonly size = input.required<Size>();
 
-  readonly icon = contentChild('app-icon');
+  readonly icon = contentChild(Icon);
 }

@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TodoList } from './components/todo-list/todo-list';
+import { Layout } from './components/layout/layout';
 
 @Component({
   selector: 'app-root',
-  imports: [TodoList],
-  templateUrl: './app.html',
+  imports: [Layout],
+  template: `<app-layout />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {}
