@@ -7,8 +7,8 @@
 <p class="description">{{ data.description | noContent }}</p>
 
 <span><strong>additional-info:</strong></span>
-<div *appNoContent="data.additionalInfo" class="info">
-  <p><span>Created at:</span> {{ data.additionalInfo!.createdAt | date }}</p>
-  <p><span>Updated at:</span> {{ data.additionalInfo!.updatedAt | date }}</p>
-  <p><span>Author:</span> {{ data.additionalInfo!.author }}</p>
+<div *appNoContent="data.additionalInfo as info" class="info">
+  <p><span>Created at:</span> {{ info.createdAt | date }}</p>
+  <p><span>Updated at:</span> {{ info.updatedAt | date }}</p>
+  <p><span>Author:</span> {{ info.author }}</p>
 </div>
