@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
-import { Link } from '../link/link';
+import { NavLink } from '../link/link';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, RouterLinkActive, Link],
+  imports: [NavLink],
   templateUrl: './header.html',
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
