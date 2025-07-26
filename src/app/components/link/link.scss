@@ -1,0 +1,25 @@
+@use 'sass:color';
+
+@mixin link_theme($color) {
+  $link-color: $color;
+  color: $link-color;
+  transition: color 0.2s ease 0s;
+  text-decoration: none;
+
+  &:visited {
+    color: $link-color;
+  }
+
+  &:hover {
+    color: color.adjust($link-color, $lightness: -10%);
+  }
+}
+
+:host {
+  $link-color: rgb(44, 105, 197);
+  @include link_theme($link-color);
+
+  &.active {
+    @include link_theme(color.adjust($link-color, $lightness: -20%));
+  }
+}
