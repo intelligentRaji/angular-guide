@@ -6,11 +6,12 @@
 
 <p class="description">{{ data.description ?? noContentMessage }}</p>
 
+<span><strong>additional-info:</strong></span>
 @if (data.additionalInfo) {
   <div class="info">
-    <p>{{ data.additionalInfo.createdAt }}</p>
-    <p>{{ data.additionalInfo.updatedAt }}</p>
-    <p>{{ data.additionalInfo.author }}</p>
+    <p><span>Created at:</span> {{ data.additionalInfo.createdAt }}</p>
+    <p><span>Updated at:</span> {{ data.additionalInfo.updatedAt }}</p>
+    <p><span>Author:</span> {{ data.additionalInfo.author }}</p>
   </div>
 } @else {
   <span>{{ noContentMessage }}</span>

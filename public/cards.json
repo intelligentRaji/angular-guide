@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Getting Started with TypeScript",
+    "description": "A guide to setting up your first TypeScript project.",
+    "additionalInfo": {
+      "createdAt": "2025-01-15T10:30:00Z",
+      "updatedAt": "2025-07-01T14:45:00Z",
+      "author": "Alice Johnson"
+    }
+  },
+  {
+    "title": "Understanding Interfaces",
+    "description": "Learn how to use interfaces effectively in TypeScript.",
+    "additionalInfo": {
+      "createdAt": "2025-02-12T08:00:00Z",
+      "updatedAt": "2025-07-10T09:30:00Z",
+      "author": "Bob Smith"
+    }
+  },
+  {
+    "title": "Working with JSON Data",
+    "description": "Parse and manipulate JSON data in TypeScript applications.",
+    "additionalInfo": {
+      "createdAt": "2025-03-20T13:15:00Z",
+      "updatedAt": "2025-07-20T16:00:00Z",
+      "author": "Carol Lee"
+    }
+  },
+  {
+    "title": "Advanced Types in TypeScript",
+    "description": "Explore utility types, unions, and intersections."
+  },
+  {
+    "title": "Decorators in TypeScript",
+    "additionalInfo": {
+      "createdAt": "2025-05-10T09:40:00Z",
+      "updatedAt": "2025-07-25T13:00:00Z",
+      "author": "Emma Zhao"
+    }
+  },
+  {
+    "title": "TypeScript in React Projects"
+  },
+  {
+    "title": "Minimal Example Without Description",
+    "additionalInfo": {
+      "createdAt": "2025-07-01T12:00:00Z",
+      "updatedAt": "2025-07-26T08:45:00Z",
+      "author": "Grace Lin"
+    }
+  }
+]

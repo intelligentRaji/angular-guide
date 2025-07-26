@@ -1,0 +1,9 @@
+@use 'core';
+
+:host {
+  padding-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 30px;
+  @include core.container;
+}

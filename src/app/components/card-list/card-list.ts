@@ -1,10 +1,16 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CardListState } from '../../services/card-list-state';
+import { Card } from '../card/card';
 
 @Component({
   selector: 'app-card-list',
-  imports: [],
+  imports: [Card],
   templateUrl: './card-list.html',
   styleUrl: './card-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CardList {}
+export class CardList {
+  readonly #state = inject(CardListState);
+
+  readonly cards = this.#state.cards;
+}

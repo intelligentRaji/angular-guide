@@ -1,6 +1,7 @@
+@use 'core';
+
 :host {
-  max-width: 600px;
-  margin: 0 auto;
+  @include core.container(600px);
   display: flex;
   flex-direction: column;
   gap: 20px;

@@ -1,1 +1,3 @@
-<p>card-list works!</p>
+@for (card of cards.value(); track card.title) {
+  <app-card [card]="card" />
+}
