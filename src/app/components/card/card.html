@@ -4,7 +4,7 @@
   <h2>{{ data.title }}</h2>
 </header>
 
-<p class="description">{{ data.description ?? noContentMessage }}</p>
+<p class="description">{{ data.description | noContent }}</p>
 
 <span><strong>additional-info:</strong></span>
 @if (data.additionalInfo) {
