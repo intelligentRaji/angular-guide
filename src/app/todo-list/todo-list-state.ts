@@ -2,9 +2,7 @@ import { Injectable, resource } from '@angular/core';
 import { Todo } from './types/todo';
 import { TODOOOOOOOOS } from './constants/todos';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class TodoListState {
   readonly todos = resource({
     loader: () => new Promise((resolve) => setTimeout(resolve, 3000)).then(() => TODOOOOOOOOS),

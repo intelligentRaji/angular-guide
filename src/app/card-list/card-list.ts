@@ -8,6 +8,7 @@ import { CardListState } from './card-list-state';
   templateUrl: './card-list.html',
   styleUrl: './card-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CardListState],
 })
 export class CardList {
   readonly #state = inject(CardListState);

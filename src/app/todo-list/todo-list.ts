@@ -10,6 +10,7 @@ import { Button } from '@ui/button/button';
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [TodoListState],
 })
 export class TodoList {
   readonly #state = inject(TodoListState);
