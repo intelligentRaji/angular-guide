@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NO_CONTENT_MESSAGE } from './no-content-message';
 
 @Component({
@@ -6,5 +6,5 @@ import { NO_CONTENT_MESSAGE } from './no-content-message';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NoContent {
-  readonly message = NO_CONTENT_MESSAGE;
+  readonly message = inject(NO_CONTENT_MESSAGE);
 }
