@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { NO_CONTENT_MESSAGE } from '../constants/no-content-message';
+import { NO_CONTENT_MESSAGE } from './no-content-message';
 
 @Pipe({
   name: 'noContent',

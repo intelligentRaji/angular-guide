@@ -54,7 +54,7 @@
             ],
             "styles": ["src/styles.scss", "node_modules/modern-normalize/modern-normalize.css"],
             "stylePreprocessorOptions": {
-              "includePaths": ["src/app/styles"]
+              "includePaths": ["src/styles"]
             }
           },
           "configurations": {

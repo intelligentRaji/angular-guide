@@ -8,10 +8,10 @@ export const routes: Routes = [
   },
   {
     path: 'todo-list',
-    loadComponent: () => import('./components/todo-list/todo-list').then((m) => m.TodoList),
+    loadComponent: () => import('@todo-list/todo-list').then((m) => m.TodoList),
   },
   {
     path: 'card-list',
-    loadComponent: () => import('./components/card-list/card-list').then((m) => m.CardList),
+    loadComponent: () => import('@card-list/card-list').then((m) => m.CardList),
   },
 ];

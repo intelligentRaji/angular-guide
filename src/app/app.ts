@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { Layout } from './components/layout/layout';
+import { Layout } from '@core/layout/layout';
 
 @Component({
   selector: 'app-root',

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { TodoItem } from '../todo-item/todo-item';
-import { Todo } from '../../types/todo';
-import { Button } from '../button/button';
-import { TodoListState } from '../../services/todo-list-state';
+import { TodoItem } from './ui/todo-item/todo-item';
+import { TodoListState } from './todo-list-state';
+import { Todo } from './types/todo';
+import { Button } from '@ui/button/button';
 
 @Component({
   selector: 'app-todo-list',
@@ -12,21 +12,21 @@ import { TodoListState } from '../../services/todo-list-state';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TodoList {
-  readonly #service = inject(TodoListState);
+  readonly #state = inject(TodoListState);
 
-  readonly todos = this.#service.todos;
+  readonly todos = this.#state.todos;
   readonly unfinishedTasks = computed(() => this.todos.value().filter((todo) => !todo.completed));
 
   addTodo() {
-    this.#service.addTodo();
+    this.#state.addTodo();
   }
 
   removeTodo(todo: Todo) {
-    this.#service.removeTodo(todo);
+    this.#state.removeTodo(todo);
   }
 
   completeTodo(todo: Todo) {
-    this.#service.completeTodo(todo);
+    this.#state.completeTodo(todo);
   }
 
   todoTrack(todo: Todo) {

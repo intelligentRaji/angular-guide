@@ -1,6 +1,6 @@
 import { Injectable, resource } from '@angular/core';
-import { TODOOOOOOOOS } from '../constants/todos';
-import { Todo } from '../types/todo';
+import { Todo } from './types/todo';
+import { TODOOOOOOOOS } from './constants/todos';
 
 @Injectable({
   providedIn: 'root',

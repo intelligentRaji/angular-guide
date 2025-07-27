@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CardType } from '../../types/card';
-import { NoContentPipe } from '../../pipes/no-content-pipe';
-import { NoContentDirective } from '../../directives/no-content-directive';
 import { DatePipe } from '@angular/common';
+import { NoContentPipe } from '@ui/no-content/no-content-pipe';
+import { NoContentDirective } from '@ui/no-content/no-content-directive';
+import { CardType } from '@data-access/cards-api/card';
 
 @Component({
   selector: 'app-card',

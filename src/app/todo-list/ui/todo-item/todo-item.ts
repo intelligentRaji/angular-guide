@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { Button } from '@ui/button/button';
+import { Icon } from '@ui/icon/icon';
 import { Todo } from '../../types/todo';
-import { Button } from '../button/button';
-import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-todo-item',

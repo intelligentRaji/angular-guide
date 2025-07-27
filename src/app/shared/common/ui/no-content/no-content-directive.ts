@@ -1,5 +1,5 @@
 import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { NoContent } from '../components/no-content/no-content';
+import { NoContent } from './no-content';
 
 class NoContentContext<T> {
   $implicit: T;

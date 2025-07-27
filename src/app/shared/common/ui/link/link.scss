@@ -2,6 +2,7 @@
 
 @mixin link_theme($color) {
   $link-color: $color;
+
   color: $link-color;
   transition: color 0.2s ease 0s;
   text-decoration: none;

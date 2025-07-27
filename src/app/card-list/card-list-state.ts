@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { CardsApi } from './cards-api';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { CardsApi } from '@data-access/cards-api/cards-api';
 
 @Injectable({
   providedIn: 'root',

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CardListState } from '../../services/card-list-state';
-import { Card } from '../card/card';
+import { Card } from './ui/card/card';
+import { CardListState } from './card-list-state';
 
 @Component({
   selector: 'app-card-list',

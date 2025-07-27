@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { CardType } from '../types/card';
+import { CardType } from './card';
 
 @Injectable({
   providedIn: 'root',
