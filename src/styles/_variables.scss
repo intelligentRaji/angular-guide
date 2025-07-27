@@ -1,0 +1,21 @@
+@use 'sass:color';
+
+[data-theme='light'] {
+  $text-color: #000;
+  $text-secondary-color: color.adjust($text-color, $lightness: 40%);
+
+  --bg-base: #fff;
+  --bg: #fff;
+  --text-color: #{$text-color};
+  --text-secondary-color: #{$text-secondary-color};
+}
+
+[data-theme='dark'] {
+  $text-color: #e2e2e2;
+  $text-secondary-color: color.adjust($text-color, $lightness: -20%);
+
+  --bg-base: #1a1a1a;
+  --bg: #2c2c2c;
+  --text-color: #{$text-color};
+  --text-secondary-color: #{$text-secondary-color};
+}

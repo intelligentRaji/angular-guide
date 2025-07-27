@@ -1,0 +1,10 @@
+@forward 'variables';
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-color);
+}
+
+svg {
+  vertical-align: middle;
+}

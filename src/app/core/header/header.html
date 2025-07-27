@@ -1,6 +1,12 @@
-<nav>
-  <ul>
-    <li><a navLink="/todo-list">Todo list</a></li>
-    <li><a navLink="/card-list">Card list</a></li>
-  </ul>
-</nav>
+<div class="wrapper">
+  <nav>
+    <ul>
+      <li><a navLink="/todo-list">Todo list</a></li>
+      <li><a navLink="/card-list">Card list</a></li>
+    </ul>
+  </nav>
+
+  <button appButton (click)="theme.toggle()" class="theme">
+    <app-icon [icon]="icon()" />
+  </button>
+</div>

@@ -17,6 +17,7 @@
       "@ui/*": ["src/app/shared/common/ui/*"],
       "@data-access/*": ["src/app/shared/common/data-access/*"],
       "@core/*": ["src/app/core/*"],
+      "@utils/*": ["src/app/shared/common/utils/*"],
       "@card-list/*": ["src/app/card-list/*"],
       "@todo-list/*": ["src/app/todo-list/*"]
     }

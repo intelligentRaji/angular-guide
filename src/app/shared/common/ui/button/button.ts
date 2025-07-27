@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, contentChild, input } from '@angular/core';
 import { Icon } from '../icon/icon';
 
-export type Appearance = 'positive' | 'negative';
+export type Appearance = 'positive' | 'negative' | 'default';
 export type Size = 's' | 'm' | 'l';
 
 @Component({
@@ -16,8 +16,8 @@ export type Size = 's' | 'm' | 'l';
   },
 })
 export class Button {
-  readonly appearance = input.required<Appearance>();
-  readonly size = input.required<Size>();
+  readonly appearance = input<Appearance>('default');
+  readonly size = input<Size>('m');
 
   readonly icon = contentChild(Icon);
 }

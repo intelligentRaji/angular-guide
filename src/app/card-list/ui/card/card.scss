@@ -3,6 +3,7 @@
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
   padding: 8px;
   border-radius: 10px;
+  background-color: var(--bg);
 }
 
 h2 {
@@ -22,5 +23,5 @@ h2 {
 }
 
 .description {
-  color: rgb(105, 105, 105);
+  color: var(--text-secondary-color);
 }
