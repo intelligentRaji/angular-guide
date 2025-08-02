@@ -1,5 +1,5 @@
 import { Directive, effect, inject, input, TemplateRef, ViewContainerRef } from '@angular/core';
-import { NoContent } from './no-content';
+import { NoContentComponent } from './no-content';
 
 class NoContentContext<T> {
   $implicit: T;
@@ -13,6 +13,7 @@ class NoContentContext<T> {
 
 @Directive({
   selector: 'ng-template[appNoContent]',
+  standalone: false,
 })
 export class NoContentDirective<T> {
   readonly #templateRef = inject(TemplateRef);
@@ -27,7 +28,7 @@ export class NoContentDirective<T> {
         this.#vcr.createEmbeddedView(this.#templateRef, new NoContentContext(this.content()));
       } else {
         this.#vcr.clear();
-        this.#vcr.createComponent(NoContent);
+        this.#vcr.createComponent(NoContentComponent);
       }
     });
   }
